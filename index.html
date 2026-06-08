@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astronomy Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Merriweather:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#050816;
+      --panel:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.12);
+      --text:#eef5ff;
+      --muted:#b9c6de;
+      --a:#72d6ff;
+      --b:#a855f7;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Merriweather",serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(114,214,255,.18), transparent 24%),
+        radial-gradient(circle at top right, rgba(168,85,247,.18), transparent 26%),
+        linear-gradient(180deg,#081126,#050816 45%,#03050d);
+      overflow-x:hidden;
+    }
+    .bg{
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.06) 0 1px, transparent 1.5px) 0 0/120px 120px,
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.05) 0 1px, transparent 1.5px) 0 0/160px 160px;
+      opacity:.5;
+      pointer-events:none;
+    }
+    .wrap{position:relative; z-index:1; width:min(1200px,92%); margin:0 auto;}
+    header{
+      min-height:100vh;
+      display:grid;
+      align-items:center;
+      padding:24px 0 60px;
+    }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:14px 0 28px;
+      font-family:"Orbitron",sans-serif;
+    }
+    .logo{display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:1px;}
+    .logo i{color:var(--a); font-size:1.35rem;}
+    .menu{display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:.88rem}
+    .menu a{color:inherit; text-decoration:none}
+    .hero{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:28px;
+      align-items:center;
+    }
+    h1{
+      font-family:"Orbitron",sans-serif;
+      font-size:clamp(2.6rem,6vw,5.4rem);
+      margin:0 0 18px;
+      line-height:1.05;
+      text-transform:uppercase;
+    }
+    h1 span{color:var(--a)}
+    .lead{color:var(--muted); line-height:1.9; font-size:1.02rem; max-width:62ch}
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      padding:14px 20px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      color:#fff;
+      background:rgba(255,255,255,.06);
+      transition:.25s ease;
+      font-family:"Orbitron",sans-serif;
+      font-size:.86rem;
+    }
+    .btn.primary{
+      background:linear-gradient(135deg,var(--a),var(--b));
+      color:#07111f;
+      border:none;
+      font-weight:800;
+    }
+    .btn:hover{transform:translateY(-3px)}
+    .hero-art{
+      position:relative;
+      min-height:540px;
+      border-radius:28px;
+      border:1px solid var(--line);
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow:0 20px 70px rgba(0,0,0,.35);
+    }
+    .hero-art img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter:saturate(1.15) contrast(1.05);
+    }
+    .hero-card{
+      position:absolute;
+      left:18px;
+      right:18px;
+      bottom:18px;
+      padding:18px;
+      border-radius:20px;
+      background:rgba(5,8,22,.55);
+      backdrop-filter:blur(14px);
+      border:1px solid var(--line);
+    }
+    .hero-card strong{
+      font-family:"Orbitron",sans-serif;
+      display:block;
+      margin-bottom:8px;
+      color:var(--a);
+    }
+    section{padding:30px 0 10px}
+    .title{
+      font-family:"Orbitron",sans-serif;
+      font-size:clamp(1.7rem,3.6vw,2.8rem);
+      margin:0 0 10px;
+    }
+    .sub{color:var(--muted); line-height:1.8; max-width:72ch; margin:0 0 20px}
+    .tiles{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .tile{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:20px;
+      text-decoration:none;
+      color:inherit;
+      transition:.28s ease;
+      min-height:180px;
+    }
+    .tile:hover{transform:translateY(-6px); border-color:rgba(114,214,255,.35)}
+    .tile i{font-size:1.5rem; color:var(--a); margin-bottom:14px}
+    .tile h3{margin:0 0 10px; font-family:"Orbitron",sans-serif; font-size:1rem}
+    .tile p{margin:0; color:var(--muted); line-height:1.7; font-size:.95rem}
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-top:16px;
+    }
+    .panel{
+      border:1px solid var(--line);
+      border-radius:24px;
+      overflow:hidden;
+      background:rgba(255,255,255,.05);
+    }
+    .panel img{width:100%; height:280px; object-fit:cover; display:block}
+    .panel .in{padding:18px}
+    .panel .in h3{margin:0 0 8px; font-family:"Orbitron",sans-serif}
+    .panel .in p{margin:0; color:var(--muted); line-height:1.8}
+    footer{
+      padding:36px 0 54px;
+      color:var(--muted);
+      text-align:center;
+      font-size:.95rem;
+    }
+    @media (max-width: 980px){
+      .hero,.tiles,.two{grid-template-columns:1fr}
+      .hero-art{min-height:420px}
+      .tiles{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){
+      .tiles{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <div class="logo"><i class="fa-solid fa-shuttle-space"></i><span>Astronomy Vault</span></div>
+        <nav class="menu">
+          <a href="#topics">Topics</a>
+          <a href="#visuals">Visuals</a>
+          <a href="#black-holes">Black Holes</a>
+          <a href="#planets">Planets</a>
+          <a href="#universe">Universe</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <div>
+          <h1>Discover the <span>Cosmos</span></h1>
+          <p class="lead">A fresh astronomy website with a different style, bold typography, vivid celestial imagery, and icon-based sections for deeper exploration of the universe.</p>
+          <div class="cta">
+            <a class="btn primary" href="#topics"><i class="fa-solid fa-compass"></i>Explore Topics</a>
+            <a class="btn" href="#universe"><i class="fa-solid fa-globe"></i>Open Universe Section</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/e3d542b1dc0b579d446018de8c55a3f1388daad8.jpg" alt="Black hole visualization">
+          <div class="hero-card">
+            <strong>Featured: Event Horizon</strong>
+            A dramatic black hole visual creates a stronger science-magazine feel.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="topics">
+      <h2 class="title">Choose a Cosmic Topic</h2>
+      <p class="sub">Each icon jumps to a different section with its own details and images.</p>
+      <div class="tiles">
+        <a class="tile" href="#black-holes"><i class="fa-solid fa-circle-nodes"></i><h3>Black Holes</h3><p>Gravity, event horizons, accretion disks, and how astronomers detect invisible giants.</p></a>
+        <a class="tile" href="#planets"><i class="fa-solid fa-earth-americas"></i><h3>Planets</h3><p>Planet types, symbols, and a visually rich solar system section.</p></a>
+        <a class="tile" href="#universe"><i class="fa-solid fa-star"></i><h3>Universe</h3><p>Galaxies, star fields, cosmic scale, and the big picture of space.</p></a>
+        <a class="tile" href="#visuals"><i class="fa-solid fa-meteor"></i><h3>Nebulae</h3><p>Gas clouds, star birth regions, and colorful deep-space structures.</p></a>
+      </div>
+    </section>
+
+    <section id="visuals">
+      <h2 class="title">Fresh Celestial Visuals</h2>
+      <p class="sub">These images are different from the previous version and give the site a new personality.</p>
+      <div class="two">
+        <article class="panel">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/0fd9b274e1b329ae0e3fbda1d3d3502ebfe2b23e.jpg" alt="Galaxy image">
+          <div class="in"><h3>Galaxy Structure</h3><p>A spiral galaxy view adds color, depth, and a refined astronomy feel.</p></div>
+        </article>
+        <article class="panel">
+          <img src="https://science.nasa.gov/wp-content/uploads/2023/06/planets3x3-pluto-colormercury-axis-tilt-nolabels-1080p.00001-print.jpg" alt="Planets grid">
+          <div class="in"><h3>Planet Collection</h3><p>A clean planet grid is useful for a page that explains each world separately.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="black-holes">
+      <h2 class="title">Black Holes</h2>
+      <p class="sub">Black holes are extremely dense objects where gravity is so strong that nothing, not even light, can escape. [web:30][web:32]</p>
+      <div class="two">
+        <article class="panel">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/b707251baf115bb4b644eae0eb5e89299479f202.jpg" alt="Black hole illustration">
+          <div class="in"><h3>Event Horizon</h3><p>The boundary beyond which escape is impossible.</p></div>
+        </article>
+        <article class="panel">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/ee76b1666e22c0cc56f9eb114aca27dd1758d2c0.jpg" alt="Black hole composite">
+          <div class="in"><h3>How We Study Them</h3><p>Astronomers observe nearby stars, hot gas, and X-rays to infer black hole behavior. [web:30][web:32]</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="planets">
+      <h2 class="title">Planets</h2>
+      <p class="sub">The solar system has eight planets and five dwarf planets, all orbiting the Sun in our cosmic neighborhood. [web:14][web:20]</p>
+      <div class="two">
+        <article class="panel">
+          <img src="https://science.nasa.gov/wp-content/uploads/2023/06/planets3x3-pluto-colormercury-axis-tilt-nolabels-1080p.00001-print.jpg" alt="Planets grid">
+          <div class="in"><h3>Planet Overview</h3><p>A vivid planetary grid helps the section feel informative and visually organized.</p></div>
+        </article>
+        <article class="panel">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/5d2328ea895ce5ff2eeedf6a5118c73092279459.jpg" alt="Saturn infographic">
+          <div class="in"><h3>Saturn Spotlight</h3><p>Infographic-style visuals make specific planets more detailed and interesting.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="universe">
+      <h2 class="title">Universe</h2>
+      <p class="sub">NASA describes the universe as collections of stars, planets, and vast clouds of gas and dust bound together by gravity. [web:7]</p>
+      <div class="two">
+        <article class="panel">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/0fd9b274e1b329ae0e3fbda1d3d3502ebfe2b23e.jpg" alt="Galaxy view">
+          <div class="in"><h3>Galaxy View</h3><p>A dramatic galaxy image gives the final section a grand cosmic scale. [web:33]</p></div>
+        </article>
+        <article class="panel">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/db889b208a9cb0c91c779ebe3ac34438e1f75885.jpg" alt="Nebula image">
+          <div class="in"><h3>Nebula Power</h3><p>Nebulae are clouds of dust and gas, often linked to star formation and stellar death. [web:18]</p></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>Modern astronomy website concept with one-page anchor navigation, icons, and premium visuals.</footer>
+  </div>
+</body>
+</html>
